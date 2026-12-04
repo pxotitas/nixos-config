@@ -18,6 +18,7 @@
     ../../modules/flatpak.nix
     ../../modules/appimage.nix
     ../../modules/fhs-compat.nix
+    ../../modules/dotnet-apps.nix
     ../../modules/packages.nix
     ../../modules/recording.nix
   ];
