@@ -1,0 +1,102 @@
+{
+  "nodes": {
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796309565,
+        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "matuwall": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795457396,
+        "narHash": "sha256-V1vpRPerj/KrqNQNnTPqgCLbXPoK87iT7VA2SIujBBs=",
+        "owner": "naurissteins",
+        "repo": "Matuwall",
+        "rev": "31fcf27e45ce90cd53ae59c4a8269539489763ba",
+        "type": "github"
+      },
+      "original": {
+        "owner": "naurissteins",
+        "repo": "Matuwall",
+        "type": "github"
+      }
+    },
+    "nix-flatpak": {
+      "locked": {
+        "lastModified": 1791644268,
+        "narHash": "sha256-f7Z4PmfnRxf7+37NN48ep+KsQauGtL5REE99pJtMNp8=",
+        "owner": "gmodena",
+        "repo": "nix-flatpak",
+        "rev": "02656785ab214fa1c9655f1beaaf0269eeeec2ca",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gmodena",
+        "repo": "nix-flatpak",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "octopus": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795757772,
+        "narHash": "sha256-immEvS9YwoY6cE28uy4uBp6DmzC4z5h0nJ9apwINn7U=",
+        "owner": "pxotitas",
+        "repo": "octopus",
+        "rev": "426de09fbba522b7c1d48a852be9dc034af10104",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pxotitas",
+        "repo": "octopus",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "home-manager": "home-manager",
+        "matuwall": "matuwall",
+        "nix-flatpak": "nix-flatpak",
+        "nixpkgs": "nixpkgs",
+        "octopus": "octopus"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

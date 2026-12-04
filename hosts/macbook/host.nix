@@ -1,0 +1,27 @@
+{ ... }:
+
+{
+  imports = [
+    ./hardware-configuration.nix
+    ./macbook.nix
+    ../../modules/nix.nix
+    ../../modules/boot.nix
+    ../../modules/locale.nix
+    ../../modules/users.nix
+    ../../modules/network.nix
+    ../../modules/audio.nix
+    ../../modules/bluetooth.nix
+    ../../modules/power.nix
+    ../../modules/login.nix
+    ../../modules/niri.nix
+    ../../modules/fonts.nix
+    ../../modules/flatpak.nix
+    ../../modules/appimage.nix
+    ../../modules/fhs-compat.nix
+    ../../modules/packages.nix
+  ];
+
+  networking.hostName = "px-nixos";
+
+  system.stateVersion = "26.11";
+}
