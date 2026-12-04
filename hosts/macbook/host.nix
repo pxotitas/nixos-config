@@ -19,6 +19,7 @@
     ../../modules/appimage.nix
     ../../modules/fhs-compat.nix
     ../../modules/packages.nix
+    ../../modules/recording.nix
   ];
 
   networking.hostName = "px-nixos";

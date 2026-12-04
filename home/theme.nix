@@ -3,9 +3,9 @@
 {
   home.pointerCursor = {
     enable = true;
-    package = pkgs.adwaita-icon-theme;
-    name = "Adwaita";
-    size = 24;
+    package = pkgs.callPackage ../pkgs/breezex-cursor.nix { };
+    name = "BreezeX-Black";
+    size = 16;
     gtk.enable = true;
   };
 

@@ -5,6 +5,8 @@
     ./octopus.nix
     ./fish.nix
     ./apps.nix
+    ./creative.nix
+    ./idle.nix
     ./dev.nix
     ./theme.nix
     ./hide-kde.nix
