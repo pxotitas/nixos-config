@@ -3,7 +3,6 @@
 {
   home.packages = with pkgs; [
     firefox
-    vscodium
     zed-editor
     prismlauncher
     spotifast
