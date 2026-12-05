@@ -7,7 +7,7 @@ let
       ${pkgs.libnotify}/bin/notify-send "helium" "instala o AppImage pelo Gear Lever primeiro"
       exit 1
     fi
-    exec "$app" --ozone-platform-hint=auto "$@"
+    exec "$app" --ozone-platform-hint=auto --disable-video-capture-use-gpu-memory-buffer "$@"
   '';
 in
 {
