@@ -93,28 +93,7 @@
         "matuwall": "matuwall",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
-        "octopus": "octopus",
-        "vsrustium": "vsrustium"
-      }
-    },
-    "vsrustium": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796470243,
-        "narHash": "sha256-algRCaYWp5HyMMckbSNWVmw7qq7NHBP4/3ko56j0ywA=",
-        "owner": "rokartur",
-        "repo": "vsrustium",
-        "rev": "2ad66dbbc7eda79c6de0055729726df205e4b9a7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rokartur",
-        "repo": "vsrustium",
-        "type": "github"
+        "octopus": "octopus"
       }
     }
   },

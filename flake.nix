@@ -16,10 +16,6 @@
       url = "github:pxotitas/octopus";
       flake = false;
     };
-    vsrustium = {
-      url = "github:rokartur/vsrustium";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = { nixpkgs, home-manager, nix-flatpak, ... }@inputs:

@@ -1,8 +1,7 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 {
   home.packages = with pkgs; [
-    inputs.vsrustium.packages.${stdenv.hostPlatform.system}.default
     rustup
     gcc
     gnumake
