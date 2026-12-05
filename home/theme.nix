@@ -7,6 +7,7 @@
     name = "BreezeX-Black";
     size = 16;
     gtk.enable = true;
+    x11.enable = true;
   };
 
   gtk = {
@@ -22,5 +23,9 @@
     platformTheme.name = "gtk3";
   };
 
-  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+  dconf.settings."org/gnome/desktop/interface" = {
+    color-scheme = "prefer-dark";
+    cursor-theme = "BreezeX-Black";
+    cursor-size = 16;
+  };
 }

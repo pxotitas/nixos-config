@@ -33,6 +33,10 @@ in
     [templates.micro]
     input_path = "${./matugen/micro.micro}"
     output_path = "${home}/.config/micro/colorschemes/matugen.micro"
+
+    [templates.zed]
+    input_path = "${./matugen/zed.json}"
+    output_path = "${home}/.config/zed/themes/matugen.json"
   '';
 
   home.sessionVariables.MICRO_TRUECOLOR = "1";
