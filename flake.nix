@@ -16,10 +16,6 @@
       url = "github:pxotitas/octopus";
       flake = false;
     };
-    serein = {
-      url = "github:ViceVerse-cz/Serein";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = { nixpkgs, home-manager, nix-flatpak, ... }@inputs:

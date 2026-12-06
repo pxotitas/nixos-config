@@ -17,6 +17,7 @@
     ../../modules/fonts.nix
     ../../modules/flatpak.nix
     ../../modules/appimage.nix
+    ../../modules/serein.nix
     ../../modules/fhs-compat.nix
     ../../modules/dotnet-apps.nix
     ../../modules/packages.nix

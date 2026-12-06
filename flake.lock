@@ -1,26 +1,5 @@
 {
   "nodes": {
-    "flake-parts": {
-      "inputs": {
-        "nixpkgs-lib": [
-          "serein",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1788450739,
-        "narHash": "sha256-glZLQlzIn1fXH6PazR2iUmTo7kzzyYSshrWhLS9TqCU=",
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "31729ca8cbdb4fa927b34e5f4353e6a83f39e993",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -28,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796401240,
-        "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
+        "lastModified": 1796531898,
+        "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c",
+        "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
         "type": "github"
       },
       "original": {
@@ -48,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795457396,
-        "narHash": "sha256-V1vpRPerj/KrqNQNnTPqgCLbXPoK87iT7VA2SIujBBs=",
+        "lastModified": 1796574794,
+        "narHash": "sha256-D55+DVVuQCatRChZHfSqyNYnv5xLvxaf5anvbVhp4y0=",
         "owner": "naurissteins",
         "repo": "Matuwall",
-        "rev": "31fcf27e45ce90cd53ae59c4a8269539489763ba",
+        "rev": "639a70840c4ad61a68844e6f6961243f8448bdc8",
         "type": "github"
       },
       "original": {
@@ -114,29 +93,7 @@
         "matuwall": "matuwall",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
-        "octopus": "octopus",
-        "serein": "serein"
-      }
-    },
-    "serein": {
-      "inputs": {
-        "flake-parts": "flake-parts",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796425203,
-        "narHash": "sha256-IwJtqdDJK5sJtSrPqZcJgs55yAifmOcQvFs9AKufS08=",
-        "owner": "ViceVerse-cz",
-        "repo": "Serein",
-        "rev": "76df5f69692c3c484b76cf9b3e18ccaeeaddf4c3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ViceVerse-cz",
-        "repo": "Serein",
-        "type": "github"
+        "octopus": "octopus"
       }
     }
   },

@@ -1,0 +1,38 @@
+{ pkgs, ... }:
+
+let
+  gst = with pkgs.gst_all_1; [ gst-plugins-base gst-plugins-good gst-plugins-bad ];
+
+  # roda o AppImage extraído, fora do bwrap do appimage-run: lá dentro o Serein
+  # não consegue criar o socket discord-ipc-0 (Discord Presence do Zed)
+  serein = pkgs.writeShellScriptBin "serein" ''
+    app=$(ls -t "$HOME"/AppImages/serein*.appimage 2>/dev/null | head -n1)
+    [ -n "$app" ] || { ${pkgs.libnotify}/bin/notify-send serein "instala o AppImage pelo Gear Lever"; exit 1; }
+
+    dir="$HOME/.local/share/serein-app"
+    if [ ! -e "$dir/.stamp" ] || [ "$app" -nt "$dir/.stamp" ]; then
+      rm -rf "$dir.new"
+      appimage-run -x "$dir.new" "$app" >/dev/null || exit 1
+      rm -rf "$dir"
+      mv "$dir.new" "$dir"
+      touch "$dir/.stamp"
+    fi
+
+    unset WAYLAND_DISPLAY
+    export DISPLAY=''${DISPLAY:-:0} DESKTOPINTEGRATION=1
+    export GST_PLUGIN_SYSTEM_PATH_1_0=${pkgs.lib.makeSearchPath "lib/gstreamer-1.0" gst}
+    export GIO_EXTRA_MODULES=${pkgs.glib-networking}/lib/gio/modules
+    exec "$dir/AppRun" "$@"
+  '';
+in
+{
+  home.packages = [ serein ];
+
+  xdg.desktopEntries.serein = {
+    name = "Serein";
+    comment = "Discord nativo";
+    exec = "serein %U";
+    icon = "serein";
+    categories = [ "Network" "InstantMessaging" ];
+  };
+}

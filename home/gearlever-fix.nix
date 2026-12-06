@@ -8,6 +8,10 @@ let
       grep -q '^X-AppImage-Name=' "$desktop" || continue
       app="$HOME/AppImages/$(basename "$desktop" .desktop).appimage"
       [ -x "$app" ] || continue
+      if [ "$(basename "$desktop" .desktop)" = serein ]; then
+        ${pkgs.gnused}/bin/sed -i -E -e "s|^TryExec=.*|TryExec=$app|" -e "s|^Exec=.*|Exec=serein %U|" "$desktop"
+        continue
+      fi
       ${pkgs.gnused}/bin/sed -i -E \
         -e "s|^TryExec=.*|TryExec=$app|" \
         -e "s#^Exec=env DESKTOPINTEGRATION=1 ([^ ]+)( DESKTOPINTEGRATION=1 \1)+#Exec=env DESKTOPINTEGRATION=1 \1#" \
