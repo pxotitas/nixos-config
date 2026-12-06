@@ -1,25 +1,21 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 let
-  serein = pkgs.writeShellScriptBin "serein" ''
-    app=$(ls -t "$HOME"/AppImages/serein*.appimage 2>/dev/null | head -n1)
-    [ -n "$app" ] || { ${pkgs.libnotify}/bin/notify-send serein "instala o AppImage pelo Gear Lever"; exit 1; }
-    unset WAYLAND_DISPLAY
-    export DISPLAY=''${DISPLAY:-:0} DESKTOPINTEGRATION=1
-    exec "$app" "$@"
-  '';
+  serein = pkgs.symlinkJoin {
+    name = "serein";
+    paths = [ inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.serein ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/serein \
+        --unset WAYLAND_DISPLAY \
+        --run 'export DISPLAY=''${DISPLAY:-:0}'
+    '';
+  };
 in
 {
   home.packages = [ serein ];
 
   xdg.desktopEntries = {
-    serein = {
-      name = "Serein";
-      comment = "Discord nativo";
-      exec = "serein %U";
-      icon = "serein";
-      categories = [ "Network" "InstantMessaging" ];
-    };
     spotifast = {
       name = "Spotifast";
       genericName = "Music Player";

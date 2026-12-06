@@ -10,6 +10,8 @@
     pnpm
     jq
     ripgrep
+    nixd
+    nixfmt
   ];
 
   home.sessionVariables.JAVA_HOME = "${pkgs.jdk25}/lib/openjdk";
