@@ -17,7 +17,7 @@ in
     python
     lua5_4
     curl
-    iso-codes
+    isocodes
     matugen
     awww
     cliphist
