@@ -74,11 +74,11 @@
     "octopus": {
       "flake": false,
       "locked": {
-        "lastModified": 1795757772,
-        "narHash": "sha256-immEvS9YwoY6cE28uy4uBp6DmzC4z5h0nJ9apwINn7U=",
+        "lastModified": 1796596127,
+        "narHash": "sha256-oGkpXCacFdCKPrvDLyTlgb+QPnHaiEFwUqShc8mL7XE=",
         "owner": "pxotitas",
         "repo": "octopus",
-        "rev": "426de09fbba522b7c1d48a852be9dc034af10104",
+        "rev": "e3aee2f10a4a04a7d1f9114c44366a356fa374bb",
         "type": "github"
       },
       "original": {
