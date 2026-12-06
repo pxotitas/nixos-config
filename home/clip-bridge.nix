@@ -7,10 +7,12 @@ let
     cat >/dev/null
 
     types=$(wl-paste --list-types 2>/dev/null) || exit 0
+    # o satellite repassa pro Wayland só o tipo que o xclip anuncia: texto
+    # precisa ir como mime, senão o navegador não enxerga (só UTF8_STRING)
     if type=$(printf '%s\n' "$types" | grep -m1 '^image/'); then
-      target=(-t "$type")
+      target=$type
     elif type=$(printf '%s\n' "$types" | grep -m1 -E '^(text/plain;charset=utf-8|text/plain|UTF8_STRING)$'); then
-      target=()
+      target="text/plain;charset=utf-8"
     else
       exit 0
     fi
@@ -24,7 +26,7 @@ let
     [ "$sum" = "$(cat "$last" 2>/dev/null)" ] && exit 0
     printf '%s' "$sum" >"$last"
 
-    DISPLAY=''${DISPLAY:-:0} xclip -selection clipboard "''${target[@]}" -i "$tmp"
+    DISPLAY=''${DISPLAY:-:0} xclip -selection clipboard -t "$target" -i "$tmp"
   '';
 in
 {
