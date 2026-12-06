@@ -5,7 +5,6 @@
   pkg-config,
   wrapGAppsHook4,
   gtk4,
-  gtk3,
   gtk4-layer-shell,
   glib,
   linux-pam,
@@ -22,18 +21,9 @@ rustPlatform.buildRustPackage {
   cargoLock.lockFile = "${src}/companion/Cargo.lock";
 
   nativeBuildInputs = [ pkg-config wrapGAppsHook4 ];
-  buildInputs = [ gtk4 gtk3 gtk4-layer-shell glib linux-pam dbus ];
+  buildInputs = [ gtk4 gtk4-layer-shell glib linux-pam dbus ];
 
   doCheck = false;
-
-  postBuild = ''
-    $CC -shared -fPIC -O2 -o tray-arrow.so waybar/tray-arrow.c \
-      $(pkg-config --cflags --libs gtk+-3.0) -lm
-  '';
-
-  postInstall = ''
-    install -Dm755 tray-arrow.so $out/lib/octopus/tray-arrow.so
-  '';
 
   meta = {
     description = "A cozy material 3 shell for niri";

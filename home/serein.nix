@@ -1,7 +1,8 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
   gst = with pkgs.gst_all_1; [ gst-plugins-base gst-plugins-good gst-plugins-bad ];
+  app = "${config.home.homeDirectory}/.local/share/serein-app";
 
   # roda o AppImage extraído, fora do bwrap do appimage-run: lá dentro o Serein
   # não consegue criar o socket discord-ipc-0 (Discord Presence do Zed)
@@ -32,7 +33,10 @@ in
     name = "Serein";
     comment = "Discord nativo";
     exec = "serein %U";
-    icon = "serein";
+    # o ícone só existe dentro do AppImage extraído, fora do tema de ícones
+    icon = "${app}/usr/share/icons/hicolor/scalable/apps/serein.svg";
     categories = [ "Network" "InstantMessaging" ];
+    # a janela (XWayland) se chama assim: docks e launchers ligam ela a este app
+    settings.StartupWMClass = "cz.viceverse.serein";
   };
 }

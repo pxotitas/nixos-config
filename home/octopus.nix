@@ -15,7 +15,9 @@ in
     theme
     inputs.matuwall.packages.${pkgs.stdenv.hostPlatform.system}.default
     python
-    waybar
+    lua5_4
+    curl
+    iso-codes
     matugen
     awww
     cliphist
@@ -51,9 +53,6 @@ in
         -m dark -t scheme-tonal-spot -c "${repo}/matugen/config.toml" || true
     fi
   '';
-
-  xdg.configFile."waybar".source = link "${repo}/waybar";
-  xdg.cacheFile."octopus/tray-arrow.so".source = "${octopus}/lib/octopus/tray-arrow.so";
 
   xdg.dataFile."applications/octopus-reminders.desktop".source = "${inputs.octopus}/assets/octopus-reminders.desktop";
   xdg.dataFile."applications/octopus-files.desktop".source = "${inputs.octopus}/assets/octopus-files.desktop";
