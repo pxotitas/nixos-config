@@ -1,18 +1,35 @@
 { pkgs, lib, ... }:
 
 let
+  # o xclip anuncia em TARGETS só o átomo passado em -t; o patch permite
+  # anunciar alvos extras, para clientes que checam TARGETS antes de colar
+  xclip = pkgs.xclip.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ../pkgs/xclip-extra-targets.patch ];
+  });
+
   # copia o clipboard do Wayland pro X11 (o xwayland-satellite não repassa)
   sync = pkgs.writeShellScript "clip-bridge-sync" ''
-    export PATH=${lib.makeBinPath (with pkgs; [ wl-clipboard xclip coreutils gnugrep ])}
+    export PATH=${lib.makeBinPath [ pkgs.wl-clipboard xclip pkgs.coreutils pkgs.gnugrep ]}
     cat >/dev/null
 
     types=$(wl-paste --list-types 2>/dev/null) || exit 0
-    # o satellite repassa pro Wayland só o tipo que o xclip anuncia: texto
-    # precisa ir como mime, senão o navegador não enxerga (só UTF8_STRING)
+
+    pick() {
+      printf '%s\n' "$types" | grep -qx "$1" && { type=$1; return 0; }
+      return 1
+    }
+
+    extras=""
     if type=$(printf '%s\n' "$types" | grep -m1 '^image/'); then
       target=$type
-    elif type=$(printf '%s\n' "$types" | grep -m1 -E '^(text/plain;charset=utf-8|text/plain|UTF8_STRING)$'); then
-      target="text/plain;charset=utf-8"
+    elif pick 'text/uri-list'; then
+      target='text/uri-list'
+      extras='text/plain,text/plain;charset=utf-8,UTF8_STRING,STRING,TEXT'
+    elif pick 'text/plain;charset=utf-8' || pick 'text/plain' || pick 'UTF8_STRING' || pick 'text/html'; then
+      # UTF8_STRING primeiro: é o que o Serein (Tauri) procura; os mimes
+      # ficam anunciados pro WebKit e pros apps X11 mais chatos
+      target='UTF8_STRING'
+      extras='text/plain,text/plain;charset=utf-8,STRING,TEXT'
     else
       exit 0
     fi
@@ -26,7 +43,7 @@ let
     [ "$sum" = "$(cat "$last" 2>/dev/null)" ] && exit 0
     printf '%s' "$sum" >"$last"
 
-    DISPLAY=''${DISPLAY:-:0} xclip -selection clipboard -t "$target" -i "$tmp"
+    XCLIP_EXTRA_TARGETS="$extras" DISPLAY=''${DISPLAY:-:0} xclip -selection clipboard -t "$target" -i "$tmp"
   '';
 in
 {

@@ -1,0 +1,75 @@
+--- a/xclib.c
++++ b/xclib.c
+@@ -290,6 +290,43 @@
+     return (0);
+ }
+ 
++/*
++ * Extra targets advertised in TARGETS, taken from the
++ * XCLIP_EXTRA_TARGETS environment variable (comma separated).
++ */
++static Atom *
++xcextra(Display * dpy, int *count)
++{
++    static Atom *atoms = NULL;
++    static int n = -1;
++
++    if (n < 0) {
++	const char *env = getenv("XCLIP_EXTRA_TARGETS");
++	char *tmp, *p, *saveptr = NULL;
++	int cap = 0;
++
++	n = 0;
++	if (env && *env && (tmp = strdup(env)) != NULL) {
++	    for (p = strtok_r(tmp, ",", &saveptr); p != NULL;
++		 p = strtok_r(NULL, ",", &saveptr)) {
++		while (*p == ' ' || *p == '\t')
++		    p++;
++		if (!*p)
++		    continue;
++		if (n == cap) {
++		    cap = cap ? cap * 2 : 8;
++		    atoms = xcrealloc(atoms, cap * sizeof(Atom));
++		}
++		atoms[n++] = XInternAtom(dpy, p, False);
++	    }
++	    free(tmp);
++	}
++    }
++
++    *count = n;
++    return atoms;
++}
++
+ /* put data into a selection, in response to a SelecionRequest event from
+  * another window (and any subsequent events relating to an INCR transfer).
+  *
+@@ -362,16 +399,24 @@
+ 
+ 	/* put the data into an property */
+ 	if (evt.xselectionrequest.target == targets) {
+-	    Atom types[2] = { targets, target };
++	    int i, extra_count, n = 0;
++	    Atom *extra = xcextra(dpy, &extra_count);
++	    Atom *types = xcmalloc((2 + extra_count) * sizeof(Atom));
++
++	    types[n++] = targets;
++	    types[n++] = target;
++	    for (i = 0; i < extra_count; i++) {
++		if (extra[i] != target && extra[i] != targets)
++		    types[n++] = extra[i];
++	    }
+ 
+ 	    /* send data all at once (not using INCR) */
+ 	    XChangeProperty(dpy,
+ 			    *win,
+ 			    *pty,
+ 			    XA_ATOM,
+-			    32, PropModeReplace, (unsigned char *) types,
+-			    (int) (sizeof(types) / sizeof(Atom))
+-		);
++			    32, PropModeReplace, (unsigned char *) types, n);
++	    free(types);
+ 	}
+ 	else if (len > chunk_size) {
+ 	    /* send INCR response */
