@@ -8,6 +8,7 @@
   environment.systemPackages = with pkgs; [
     micro
     fastfetch
+    fetch
     xdg-utils
     wget
     curl

@@ -11,6 +11,7 @@
     jq
     ripgrep
     nixd
+    nil
     nixfmt
   ];
 

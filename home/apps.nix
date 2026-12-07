@@ -2,8 +2,8 @@
 
 {
   home.packages = with pkgs; [
-    firefox
     zed-editor
+    vscodium
     prismlauncher
     spotifast
     ente-auth
@@ -14,5 +14,6 @@
     grim
     slurp
     swappy
+    opencode-desktop
   ];
 }
