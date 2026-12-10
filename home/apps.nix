@@ -14,6 +14,7 @@
     grim
     slurp
     swappy
+    xprop
     opencode-desktop
   ];
 }

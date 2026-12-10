@@ -7,6 +7,16 @@
       set -g fish_greeting
       fastfetch --logo nixos_small
     '';
+    functions = {
+      codiumnix = ''
+        cd /home/px/.config/nixos
+        and codium --new-window .
+      '';
+      zedniri = ''
+        cd /home/px/.config/niri
+        and zeditor --new config.kdl
+      '';
+    };
     shellAliases = {
       rebuild = "nh os switch";
       update = "nh os switch --update";
