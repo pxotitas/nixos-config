@@ -28,8 +28,7 @@ let
       touch "$dir/.stamp"
     fi
 
-    unset WAYLAND_DISPLAY
-    export DISPLAY=''${DISPLAY:-:0} DESKTOPINTEGRATION=1
+    export DESKTOPINTEGRATION=1
     export GST_PLUGIN_SYSTEM_PATH_1_0=${pkgs.lib.makeSearchPathOutput "out" "lib/gstreamer-1.0" gst}
     export GIO_EXTRA_MODULES=${pkgs.glib-networking}/lib/gio/modules
     exec "$dir/AppRun" "$@"
