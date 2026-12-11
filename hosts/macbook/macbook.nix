@@ -1,12 +1,27 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  boot.kernelModules = [ "wl" "applesmc" "coretemp" ];
+  boot.kernelModules = [
+    "wl"
+    "applesmc"
+    "coretemp"
+  ];
   boot.extraModulePackages = [
     config.boot.kernelPackages.broadcom_sta
     (config.boot.kernelPackages.callPackage ../../pkgs/sbs-fix.nix { })
   ];
-  boot.blacklistedKernelModules = [ "b43" "bcma" "ssb" "brcmfmac" "brcmsmac" ];
+  boot.blacklistedKernelModules = [
+    "b43"
+    "bcma"
+    "ssb"
+    "brcmfmac"
+    "brcmsmac"
+  ];
   nixpkgs.config.allowInsecurePredicate = pkg: lib.hasPrefix "broadcom-sta" (lib.getName pkg);
 
   hardware.facetimehd.enable = lib.mkDefault false;
@@ -15,7 +30,10 @@
 
   hardware.graphics = {
     enable = true;
-    extraPackages = with pkgs; [ intel-media-driver intel-vaapi-driver ];
+    extraPackages = with pkgs; [
+      intel-media-driver
+      intel-vaapi-driver
+    ];
   };
   environment.sessionVariables.LIBVA_DRIVER_NAME = "i965";
 
@@ -25,8 +43,8 @@
     settings.general = {
       min_fan1_speed = 2000;
       low_temp = 55;
-      high_temp = 65;
-      max_temp = 80;
+      high_temp = 80;
+      max_temp = 95;
       polling_interval = 1;
     };
   };
@@ -93,5 +111,8 @@
     '';
   };
 
-  environment.systemPackages = [ pkgs.msr-tools config.boot.kernelPackages.turbostat ];
+  environment.systemPackages = [
+    pkgs.msr-tools
+    config.boot.kernelPackages.turbostat
+  ];
 }
