@@ -43,8 +43,8 @@
     settings.general = {
       min_fan1_speed = 2000;
       low_temp = 55;
-      high_temp = 80;
-      max_temp = 95;
+      high_temp = 70;
+      max_temp = 100;
       polling_interval = 1;
     };
   };
