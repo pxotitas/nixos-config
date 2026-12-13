@@ -22,6 +22,7 @@
     ../../modules/dotnet-apps.nix
     ../../modules/packages.nix
     ../../modules/recording.nix
+    ../../modules/radmin-vpn.nix
   ];
 
   networking.hostName = "px-nixos";

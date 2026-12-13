@@ -16,6 +16,10 @@
       url = "github:pxotitas/octopus";
       flake = false;
     };
+    radmin-vpn-linux = {
+      url = "github:baptisterajaut/radmin-vpn-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { nixpkgs, home-manager, nix-flatpak, ... }@inputs:
