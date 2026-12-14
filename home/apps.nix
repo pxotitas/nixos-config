@@ -6,6 +6,7 @@
     vscodium
     prismlauncher
     spotifast
+    obsidian
     ente-auth
     localsend
     nautilus
