@@ -21,6 +21,7 @@ let
         gst_all_1.gst-plugins-bad
         libsecret
         libnotify
+        ffmpeg
       ]);
 
     profile = ''
