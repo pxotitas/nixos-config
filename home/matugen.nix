@@ -34,6 +34,10 @@ in
     input_path = "${./matugen/micro.micro}"
     output_path = "${home}/.config/micro/colorschemes/matugen.micro"
 
+    [templates.aurora]
+    input_path = "${./matugen/aurora.toml}"
+    output_path = "${home}/.config/steaminrust/themes/matugen/theme.toml"
+
     [templates.zed]
     input_path = "${./matugen/zed.json}"
     output_path = "${home}/.config/zed/themes/matugen.json"

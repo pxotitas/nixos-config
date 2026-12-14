@@ -80,12 +80,18 @@ screenshot-path "~/Imagens/Screenshots/%Y-%m-%d %H-%M-%S.png"
 spawn-at-startup "bash" "-c" "~/.config/niri/scripts/pip-follow.sh"
 spawn-at-startup "awww-daemon"
 spawn-sh-at-startup "sleep 6 && serein"
+spawn-sh-at-startup "sleep 10 && aurora-tray"
 spawn-sh-at-startup "sleep 8 && WINIT_UNIX_BACKEND=wayland spotifast"
 
 window-rule {
     match title="(?i)^Picture-in-Picture$"
     open-floating true
     default-floating-position x=16 y=16 relative-to="bottom-right"
+}
+
+window-rule {
+    match app-id="^SteamInRust$" at-startup=true
+    open-focused false
 }
 
 window-rule {

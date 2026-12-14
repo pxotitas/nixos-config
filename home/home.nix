@@ -13,6 +13,7 @@
     ./helium.nix
     ./wayland-apps.nix
     ./serein.nix
+    ./aurora.nix
     ./matugen.nix
     ./fn-lock.nix
     ./gearlever-fix.nix
