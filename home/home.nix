@@ -17,6 +17,7 @@
     ./matugen.nix
     ./fn-lock.nix
     ./gearlever-fix.nix
+    ./rustudio.nix
   ];
 
   home.username = user;
