@@ -10,6 +10,7 @@
     ../../modules/users.nix
     ../../modules/network.nix
     ../../modules/audio.nix
+    ../../modules/deepfilter.nix
     ../../modules/bluetooth.nix
     ../../modules/power.nix
     ../../modules/login.nix
@@ -18,6 +19,7 @@
     ../../modules/flatpak.nix
     ../../modules/appimage.nix
     ../../modules/serein.nix
+    ../../modules/discord-phoenix.nix
     ../../modules/steam.nix
     ../../modules/fhs-compat.nix
     ../../modules/dotnet-apps.nix
