@@ -2,7 +2,9 @@
 
 {
   programs.gpu-screen-recorder.enable = true;
-  programs.obs-studio.enable = true;
 
-  environment.systemPackages = [ pkgs.gpu-screen-recorder-gtk ];
+  environment.systemPackages = [
+    pkgs.gpu-screen-recorder-gtk
+    (pkgs.callPackage ../pkgs/glassbox-overlay.nix { })
+  ];
 }
