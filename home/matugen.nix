@@ -17,6 +17,10 @@ in
     input_path = "${./matugen/serein.serein-extension}"
     output_path = "${home}/.local/share/serein-themes/matugen.serein-extension"
 
+    [templates.discord]
+    input_path = "${./matugen/discord.theme.css}"
+    output_path = "${home}/.local/share/discord-phoenix/sunbird/themes/octopus.theme.css"
+
     [templates.niri]
     input_path = "${./matugen/niri.kdl}"
     output_path = "${home}/.config/niri/matugen.kdl"
