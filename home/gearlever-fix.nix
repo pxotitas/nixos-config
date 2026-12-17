@@ -12,6 +12,11 @@ let
         ${pkgs.gnused}/bin/sed -i -E -e "s|^TryExec=.*|TryExec=$app|" -e "s|^Exec=.*|Exec=serein %U|" "$desktop"
         continue
       fi
+      if [ "$(basename "$desktop" .desktop)" = yapfast ]; then
+        grep -q '^StartupWMClass=' "$desktop" || ${pkgs.gnused}/bin/sed -i "/^Exec=/a StartupWMClass=io.github.yapfast.Yapfast" "$desktop"
+        ${pkgs.gnused}/bin/sed -i -E -e "s|^TryExec=.*|TryExec=$app|" -e "s|^Exec=.*|Exec=yapfast --open-link %u|" "$desktop"
+        continue
+      fi
       ${pkgs.gnused}/bin/sed -i -E \
         -e "s|^TryExec=.*|TryExec=$app|" \
         -e "s#^Exec=env DESKTOPINTEGRATION=1 ([^ ]+)( DESKTOPINTEGRATION=1 \1)+#Exec=env DESKTOPINTEGRATION=1 \1#" \

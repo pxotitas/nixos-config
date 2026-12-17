@@ -21,6 +21,10 @@ in
     input_path = "${./matugen/discord.theme.css}"
     output_path = "${home}/.local/share/discord-phoenix/sunbird/themes/octopus.theme.css"
 
+    [templates.yapfast]
+    input_path = "${./matugen/yapfast.json}"
+    output_path = "${home}/.local/share/yapfast-theme/theme.json"
+
     [templates.niri]
     input_path = "${./matugen/niri.kdl}"
     output_path = "${home}/.config/niri/matugen.kdl"

@@ -13,6 +13,7 @@
     ./helium.nix
     ./wayland-apps.nix
     ./serein.nix
+    ./yapfast.nix
     ./aurora.nix
     ./matugen.nix
     ./fn-lock.nix
