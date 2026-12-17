@@ -24,7 +24,7 @@ in
     [templates.discord_lut]
     input_path = "${./discord/colors.lua}"
     output_path = "${home}/.local/share/discord-theme/colors.lua"
-    post_hook = "${pkgs.lua}/bin/lua ${./discord/lut.lua} ${home}/.local/share/discord-theme/colors.lua ${home}/.local/share/discord-theme/discord.cube"
+    post_hook = "${pkgs.lua}/bin/lua ${./discord/lut.lua} ${home}/.local/share/discord-theme/colors.lua ${home}/.local/share/discord-theme/discord.png"
 
     [templates.niri]
     input_path = "${./matugen/niri.kdl}"

@@ -47,15 +47,40 @@ local function map(r, g, b)
   return res
 end
 
-local f = assert(io.open(out .. ".tmp", "w"))
-f:write("LUT_3D_SIZE ", N, "\n")
-for b = 0, N - 1 do
-  for g = 0, N - 1 do
+-- png sem compressão: o vkBasalt relê a tabela a cada resize, e .cube é lento
+local crc = {}
+for i = 0, 255 do
+  local v = i
+  for _ = 1, 8 do v = v & 1 == 1 and 0xEDB88320 ~ (v >> 1) or v >> 1 end
+  crc[i] = v
+end
+local function chunk(kind, data)
+  local v, body = 0xFFFFFFFF, kind .. data
+  for i = 1, #body do v = crc[(v ~ body:byte(i)) & 0xFF] ~ (v >> 8) end
+  return string.pack(">I4", #data) .. body .. string.pack(">I4", v ~ 0xFFFFFFFF)
+end
+
+local function byte(x) return math.floor(math.max(0, math.min(1, x)) * 255 + 0.5) end
+local z, a, b2 = { "\x78\x01" }, 1, 0
+for g = 0, N - 1 do
+  local row = { "\0" }
+  for b = 0, N - 1 do
     for r = 0, N - 1 do
       local m = map(r / (N - 1), g / (N - 1), b / (N - 1))
-      f:write(string.format("%.5f %.5f %.5f\n", m[1], m[2], m[3]))
+      row[#row + 1] = string.char(byte(m[1]), byte(m[2]), byte(m[3]))
     end
   end
+  local line = table.concat(row)
+  z[#z + 1] = string.pack("<BI2I2", g == N - 1 and 1 or 0, #line, ~#line & 0xFFFF) .. line
+  for i = 1, #line do
+    a = (a + line:byte(i)) % 65521
+    b2 = (b2 + a) % 65521
+  end
 end
+z[#z + 1] = string.pack(">I4", b2 << 16 | a)
+
+local f = assert(io.open(out .. ".tmp", "wb"))
+f:write("\x89PNG\r\n\x1a\n", chunk("IHDR", string.pack(">I4I4BBBBB", N * N, N, 8, 2, 0, 0, 0)),
+  chunk("IDAT", table.concat(z)), chunk("IEND", ""))
 f:close()
 os.rename(out .. ".tmp", out)

@@ -8,7 +8,7 @@ in
 {
   xdg.configFile."vkBasalt/vkBasalt.conf".text = ''
     effects = lut
-    lutFile = "${home}/.local/share/discord-theme/discord.cube"
+    lutFile = "${home}/.local/share/discord-theme/discord.png"
     toggleKey = Scroll_Lock
     enableOnLaunch = True
   '';
