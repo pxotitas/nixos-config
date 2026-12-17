@@ -10,7 +10,6 @@
     ../../modules/users.nix
     ../../modules/network.nix
     ../../modules/audio.nix
-    ../../modules/rnnoise.nix
     ../../modules/bluetooth.nix
     ../../modules/power.nix
     ../../modules/login.nix
