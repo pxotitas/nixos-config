@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 
 let
   home = config.home.homeDirectory;
@@ -20,11 +20,6 @@ in
     [templates.discord]
     input_path = "${./matugen/discord.theme.css}"
     output_path = "${home}/.local/share/discord-phoenix/sunbird/themes/octopus.theme.css"
-
-    [templates.discord_lut]
-    input_path = "${./discord/colors.lua}"
-    output_path = "${home}/.local/share/discord-theme/colors.lua"
-    post_hook = "${pkgs.lua}/bin/lua ${./discord/lut.lua} ${home}/.local/share/discord-theme/colors.lua ${home}/.local/share/discord-theme/discord.png"
 
     [templates.niri]
     input_path = "${./matugen/niri.kdl}"
