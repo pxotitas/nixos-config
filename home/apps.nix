@@ -3,6 +3,7 @@
 {
   home.packages = with pkgs; [
     zed-editor
+    godot
     vscodium
     prismlauncher
     spotifast

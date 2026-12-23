@@ -4,6 +4,7 @@
   imports = [
     ./hardware-configuration.nix
     ./macbook.nix
+    ./libinput-fix.nix
     ../../modules/nix.nix
     ../../modules/boot.nix
     ../../modules/locale.nix

@@ -24,7 +24,7 @@
   ];
   nixpkgs.config.allowInsecurePredicate = pkg: lib.hasPrefix "broadcom-sta" (lib.getName pkg);
 
-  hardware.facetimehd.enable = lib.mkDefault false;
+  hardware.facetimehd.enable = true;
   hardware.cpu.intel.updateMicrocode = true;
   hardware.enableRedistributableFirmware = true;
 
@@ -44,7 +44,7 @@
       min_fan1_speed = 2000;
       low_temp = 55;
       high_temp = 70;
-      max_temp = 100;
+      max_temp = 80;
       polling_interval = 1;
     };
   };
