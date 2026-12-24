@@ -12,6 +12,7 @@
     ../../modules/network.nix
     ../../modules/audio.nix
     ../../modules/bluetooth.nix
+    ../../modules/airpods.nix
     ../../modules/power.nix
     ../../modules/login.nix
     ../../modules/niri.nix
