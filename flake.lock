@@ -115,7 +115,28 @@
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
         "octopus": "octopus",
-        "radmin-vpn-linux": "radmin-vpn-linux"
+        "radmin-vpn-linux": "radmin-vpn-linux",
+        "rscode": "rscode"
+      }
+    },
+    "rscode": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798304238,
+        "narHash": "sha256-ubJpXKsc6jipEufDT+kUa8obvaoAedm4rDvhR+nUdaA=",
+        "owner": "rokartur",
+        "repo": "rscode",
+        "rev": "d1ac34453257ca19e6d6c6ac5ca5ba4bd8fef309",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rokartur",
+        "repo": "rscode",
+        "type": "github"
       }
     },
     "systems": {

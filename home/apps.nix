@@ -1,10 +1,10 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   home.packages = with pkgs; [
     zed-editor
     godot
-    vscodium
+    inputs.rscode.packages.${pkgs.system}.default
     prismlauncher
     spotifast
     obsidian
@@ -12,7 +12,7 @@
     localsend
     nautilus
     mpv
-    pavucontrol
+    pwvucontrol
     grim
     slurp
     swappy

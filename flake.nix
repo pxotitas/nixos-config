@@ -16,6 +16,10 @@
       url = "github:pxotitas/octopus";
       flake = false;
     };
+    rscode = {
+      url = "github:rokartur/rscode";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     radmin-vpn-linux = {
       url = "github:baptisterajaut/radmin-vpn-linux";
       inputs.nixpkgs.follows = "nixpkgs";
