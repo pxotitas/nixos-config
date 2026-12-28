@@ -9,6 +9,9 @@
   glib,
   linux-pam,
   dbus,
+  gst_all_1,
+  poppler-utils,
+  libarchive,
 }:
 
 rustPlatform.buildRustPackage {
@@ -21,7 +24,12 @@ rustPlatform.buildRustPackage {
   cargoLock.lockFile = "${src}/companion/Cargo.lock";
 
   nativeBuildInputs = [ pkg-config wrapGAppsHook4 ];
-  buildInputs = [ gtk4 gtk4-layer-shell glib linux-pam dbus ];
+  buildInputs = [ gtk4 gtk4-layer-shell glib linux-pam dbus ]
+    ++ (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-libav ]);
+
+  preFixup = ''
+    gappsWrapperArgs+=(--suffix PATH : ${lib.makeBinPath [ poppler-utils libarchive ]})
+  '';
 
   doCheck = false;
 
