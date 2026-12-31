@@ -27,7 +27,7 @@ o script clona a config em `~/.config/nixos`, pega o `hardware-configuration.nix
 | `modules/` | sistema, um arquivo por parte |
 | `home/` | home-manager, um arquivo por parte |
 | `home/matugen/` | templates do matugen (niri, alacritty, btop, micro, spotifast, serein) |
-| `pkgs/octopus.nix` | build do companion do octopus |
+| `inputs.octopus` | pacote binário do Octopus publicado pelo flake do projeto |
 | `pkgs/sbs-fix.nix` | driver `sbs` lendo RelativeStateOfCharge (0x0d) em vez do Absolute (0x0e) |
 | `dotfiles/niri/` | backup do config do niri |
 | `install.sh` | instalação do zero |

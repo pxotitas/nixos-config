@@ -12,10 +12,7 @@
       url = "github:naurissteins/Matuwall";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    octopus = {
-      url = "github:pxotitas/octopus";
-      flake = false;
-    };
+    octopus.url = "github:pxotitas/octopus";
     rscode = {
       url = "github:rokartur/rscode";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -52,10 +49,10 @@
         ];
       };
 
-      packages.${system}.octopus = pkgs.callPackage ./pkgs/octopus.nix { src = inputs.octopus; };
+      packages.${system}.octopus = inputs.octopus.packages.${system}.default;
 
       devShells.${system}.octopus = pkgs.mkShell {
-        inputsFrom = [ (pkgs.callPackage ./pkgs/octopus.nix { src = inputs.octopus; }) ];
+        inputsFrom = [ inputs.octopus.packages.${system}.default ];
         packages = with pkgs; [ rust-analyzer clippy rustfmt ];
       };
     };

@@ -1,18 +1,14 @@
 { config, lib, pkgs, inputs, ... }:
 
 let
-  octopus = pkgs.callPackage ../pkgs/octopus.nix { src = inputs.octopus; };
+  octopus = inputs.octopus.packages.${pkgs.stdenv.hostPlatform.system}.default;
   repo = "${config.xdg.configHome}/octopus";
   link = config.lib.file.mkOutOfStoreSymlink;
   python = pkgs.python3.withPackages (ps: [ ps.python-dateutil ]);
-  theme = pkgs.writeShellScriptBin "octopus-theme" ''
-    exec "${repo}/scripts/theme.sh" "$@"
-  '';
 in
 {
   home.packages = with pkgs; [
     octopus
-    theme
     inputs.matuwall.packages.${pkgs.stdenv.hostPlatform.system}.default
     python
     lua5_4
