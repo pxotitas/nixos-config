@@ -4,7 +4,7 @@
   home.packages = with pkgs; [
     zed-editor
     godot
-    inputs.rscode.packages.${pkgs.system}.default
+    inputs.rscode.packages.${pkgs.stdenv.hostPlatform.system}.default
     prismlauncher
     spotifast
     ente-auth
